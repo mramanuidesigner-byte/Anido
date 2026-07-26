@@ -1,0 +1,102 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D Cap Primary Gradient -->
+    <linearGradient id="cap3D" x1="95" y1="20" x2="155" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="40%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#3b0764" />
+    </linearGradient>
+
+    <!-- 3D Cap Bevel Highlight -->
+    <linearGradient id="capHighlight" x1="105" y1="25" x2="145" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Glass 3D Cylinder Outer Body -->
+    <linearGradient id="glassBody" x1="30" y1="60" x2="120" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.5" />
+      <stop offset="25%" stop-color="#cbd5e1" stop-opacity="0.2" />
+      <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.45" />
+    </linearGradient>
+
+    <!-- Glass Edge Specular Light -->
+    <linearGradient id="glassShine" x1="45" y1="75" x2="115" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1" />
+    </linearGradient>
+
+    <!-- 3D Blood Fluid Volumetric Gradient -->
+    <linearGradient id="bloodFluid" x1="35" y1="95" x2="105" y2="155" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff4d6d" />
+      <stop offset="35%" stop-color="#e63946" />
+      <stop offset="75%" stop-color="#900c3f" />
+      <stop offset="100%" stop-color="#581845" />
+    </linearGradient>
+
+    <!-- Fluid Surface Ellipse Light -->
+    <linearGradient id="fluidTop" x1="75" y1="85" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff758f" />
+      <stop offset="100%" stop-color="#c9184a" />
+    </linearGradient>
+
+    <!-- Ambient Floating Drop Shadow -->
+    <filter id="ambientShadow" x="0" y="0" width="180" height="180" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="-6" dy="16" stdDeviation="10" flood-color="#4555fd" flood-opacity="0.32" />
+      <feDropShadow dx="2" dy="8" stdDeviation="5" flood-color="#000000" flood-opacity="0.2" />
+    </filter>
+  </defs>
+
+  <g filter="url(#ambientShadow)" transform="rotate(-32 90 90)">
+    <!-- Main Outer Glass Cylinder (Tilted Isometric Perspective) -->
+    <rect x="62" y="32" width="56" height="120" rx="28" fill="url(#glassBody)" stroke="rgba(255, 255, 253, 0.7)" stroke-width="2.5" />
+
+    <!-- Diagnostic Blood Liquid Inside -->
+    <path d="M64 74 C64 74 76 68 90 71 C104 74 116 68 116 68 V124 C116 139 104 150 90 150 C76 150 64 139 64 124 Z" fill="url(#bloodFluid)" />
+
+    <!-- Fluid Surface Meniscus -->
+    <ellipse cx="90" cy="71" rx="26" ry="6" fill="url(#fluidTop)" opacity="0.9" />
+
+    <!-- Barcode & Sample Sticker Label -->
+    <g transform="translate(64, 82) rotate(-3)">
+      <rect x="0" y="0" width="52" height="26" rx="4" fill="#ffffff" opacity="0.9" />
+      <!-- Barcode Lines -->
+      <line x1="6" y1="5" x2="6" y2="21" stroke="#1e293b" stroke-width="2" />
+      <line x1="10" y1="5" x2="10" y2="21" stroke="#1e293b" stroke-width="1" />
+      <line x1="13" y1="5" x2="13" y2="21" stroke="#1e293b" stroke-width="3" />
+      <line x1="18" y1="5" x2="18" y2="21" stroke="#1e293b" stroke-width="1.5" />
+      <line x1="22" y1="5" x2="22" y2="21" stroke="#1e293b" stroke-width="2" />
+      <line x1="26" y1="5" x2="26" y2="21" stroke="#1e293b" stroke-width="1" />
+      <line x1="30" y1="5" x2="30" y2="21" stroke="#1e293b" stroke-width="2.5" />
+      <!-- Text snippet -->
+      <text x="34" y="12" font-family="sans-serif" font-size="5" font-weight="bold" fill="#0f172a">TEST</text>
+      <text x="34" y="19" font-family="sans-serif" font-size="4" fill="#64748b">#8492</text>
+    </g>
+
+    <!-- Glass Vertical Specular Reflection Line -->
+    <path d="M70 38 C70 38 72 85 72 138" stroke="url(#glassShine)" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M108 42 C108 42 106 75 106 110" stroke="rgba(255, 255, 255, 0.4)" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Floating Micro Bubbles inside blood -->
+    <circle cx="78" cy="115" r="3" fill="#ffffff" opacity="0.7" />
+    <circle cx="100" cy="128" r="2.5" fill="#ffffff" opacity="0.6" />
+    <circle cx="88" cy="98" r="2" fill="#ffffff" opacity="0.8" />
+
+    <!-- 3D Isometric Top Rubber Stopper Cap -->
+    <path d="M52 18 C52 12 66 8 90 8 C114 8 128 12 128 18 V34 C128 40 114 44 90 44 C66 44 52 40 52 34 Z" fill="url(#cap3D)" />
+
+    <!-- Cap Top Bevel Ring -->
+    <ellipse cx="90" cy="18" rx="38" ry="10" fill="url(#capHighlight)" />
+    <ellipse cx="90" cy="18" rx="22" ry="5" fill="#581c87" opacity="0.7" />
+
+    <!-- Cap Ridges / Grooves for 3D Texture -->
+    <line x1="66" y1="20" x2="66" y2="38" stroke="rgba(255, 255, 255, 0.25)" stroke-width="2" />
+    <line x1="78" y1="23" x2="78" y2="41" stroke="rgba(255, 255, 255, 0.3)" stroke-width="2" />
+    <line x1="90" y1="24" x2="90" y2="42" stroke="rgba(255, 255, 255, 0.35)" stroke-width="2" />
+    <line x1="102" y1="23" x2="102" y2="41" stroke="rgba(0, 0, 0, 0.25)" stroke-width="2" />
+    <line x1="114" y1="20" x2="114" y2="38" stroke="rgba(0, 0, 0, 0.3)" stroke-width="2" />
+
+    <rect x="54" y="32" width="72" height="5" rx="2.5" fill="rgba(0, 0, 0, 0.2)" />
+  </g>
+</svg>
