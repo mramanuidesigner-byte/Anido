@@ -150,6 +150,8 @@ export const deleteInquiry = async (id: string): Promise<DemoInquiry[]> => {
   }
 };
 
+export const WINDOWS_RELEASE_URL = 'https://github.com/mramanuidesigner-byte/Anido/releases/download/v1.1/Anido.Setup.1.0.0.exe';
+
 // 7. Get Download Config (Backend Config)
 export const getDownloadConfig = async (): Promise<WindowsDownloadConfig> => {
   try {
@@ -159,10 +161,11 @@ export const getDownloadConfig = async (): Promise<WindowsDownloadConfig> => {
   } catch (err) {
     console.error('Error reading backend download config:', err);
     return {
-      fileName: 'ANIDO_Pathology_Software_v2.4_Setup.exe',
-      fileSize: '45.8 MB',
-      version: 'v2.4.0 (Latest Release)',
-      updatedAt: '2026-07-25',
+      fileName: 'Anido.Setup.1.0.0.exe',
+      fileSize: 'v1.1 Release',
+      version: 'v1.1',
+      updatedAt: '2026-07-26',
+      customUrl: WINDOWS_RELEASE_URL,
     };
   }
 };
@@ -215,9 +218,9 @@ export const saveDownloadUrl = async (url: string): Promise<{ success: boolean; 
   }
 };
 
-// 10. Trigger Windows Download from Backend API Endpoint
+// 10. Trigger Windows Download from Release URL or Backend Endpoint
 export const triggerWindowsDownload = (): void => {
-  window.location.href = `${API_BASE_URL}/download/windows`;
+  window.open(WINDOWS_RELEASE_URL, '_blank', 'noopener,noreferrer');
 };
 
 // 11. Export Inquiries as CSV

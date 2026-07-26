@@ -48,10 +48,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
   const [activeTab, setActiveTab] = useState<'inquiries' | 'downloader'>('inquiries');
   const [inquiries, setInquiries] = useState<DemoInquiry[]>([]);
   const [downloadConfig, setDownloadConfig] = useState<WindowsDownloadConfig>({
-    fileName: 'ANIDO_Pathology_Software_v2.4_Setup.exe',
-    fileSize: '45.8 MB',
-    version: 'v2.4.0 (Latest Release)',
-    updatedAt: '2026-07-25',
+    fileName: 'Anido.Setup.1.0.0.exe',
+    fileSize: 'v1.1 Release',
+    version: 'v1.1',
+    updatedAt: '2026-07-26',
+    customUrl: 'https://github.com/mramanuidesigner-byte/Anido/releases/download/v1.1/Anido.Setup.1.0.0.exe',
   });
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'All' | 'New' | 'Contacted' | 'Completed'>('All');

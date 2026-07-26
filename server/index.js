@@ -241,10 +241,11 @@ app.delete('/api/admin/inquiries/:id', requireAdminAuth, (req, res) => {
 // 7. Get Download Config (Public / Admin)
 app.get('/api/download/config', (req, res) => {
   const config = readJson(CONFIG_FILE, {
-    fileName: 'ANIDO_Pathology_Software_v2.4_Setup.exe',
-    fileSize: '45.8 MB',
-    version: 'v2.4.0 (Latest Release)',
+    fileName: 'Anido.Setup.1.0.0.exe',
+    fileSize: 'v1.1 Release',
+    version: 'v1.1',
     updatedAt: new Date().toISOString().slice(0, 10),
+    customUrl: 'https://github.com/mramanuidesigner-byte/Anido/releases/download/v1.1/Anido.Setup.1.0.0.exe',
   });
   res.json(config);
 });
