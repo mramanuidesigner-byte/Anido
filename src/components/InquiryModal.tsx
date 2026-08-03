@@ -68,7 +68,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
         <div className="inquiry-header">
           <div>
             <div className="inquiry-badge">
-              <Sparkles size={13} />
+              <Sparkles size={12} />
               <span>Instant 2-Minute Demo Booking</span>
             </div>
             <h3 className="inquiry-title">Book Free Live Demo</h3>
@@ -77,14 +77,14 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
             </p>
           </div>
           <button className="inquiry-close-btn" onClick={onClose} aria-label="Close modal">
-            <X size={20} />
+            <X size={18} />
           </button>
         </div>
 
         {submitted ? (
           <div className="inquiry-success-view">
             <div className="inquiry-success-badge">
-              <CheckCircle size={40} strokeWidth={2.5} />
+              <CheckCircle size={32} strokeWidth={2.5} />
             </div>
             <h4 className="inquiry-success-title">Demo Booked Successfully!</h4>
             <p className="inquiry-success-text">
@@ -114,9 +114,9 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
               <a
                 href={`mailto:support@anido.in?subject=${encodeURIComponent(`New Live Demo Request - ${formData.name || 'Lab Owner'}`)}&body=${encodeURIComponent(`Name: ${formData.name}\nPhone: ${formData.email}\nLab Name: ${formData.company}\nRequirements: ${formData.message}`)}`}
                 className="inquiry-btn-secondary"
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', background: '#eff6ff', borderColor: '#bfdbfe', color: '#1d4ed8' }}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', background: '#eff6ff', borderColor: '#bfdbfe', color: '#1d4ed8' }}
               >
-                <Mail size={16} />
+                <Mail size={15} />
                 <span>Email Us</span>
               </a>
               <a
@@ -125,7 +125,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
                 rel="noopener noreferrer"
                 className="inquiry-btn-whatsapp"
               >
-                <MessageCircle size={18} />
+                <MessageCircle size={16} />
                 <span>WhatsApp</span>
               </a>
             </div>
@@ -134,11 +134,11 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
           <form onSubmit={handleSubmit} className="inquiry-form">
             <div className="inquiry-field-group">
               <label className="inquiry-label">
-                <User size={15} className="inquiry-label-icon" />
+                <User size={14} className="inquiry-label-icon" />
                 <span>Pathologist / Owner Name</span>
               </label>
               <div className="inquiry-input-wrapper">
-                <User size={18} className="inquiry-input-icon" />
+                <User size={15} className="inquiry-input-icon" />
                 <input
                   type="text"
                   required
@@ -152,11 +152,11 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
 
             <div className="inquiry-field-group">
               <label className="inquiry-label">
-                <Phone size={15} className="inquiry-label-icon" />
+                <Phone size={14} className="inquiry-label-icon" />
                 <span>Phone / WhatsApp Number</span>
               </label>
               <div className="inquiry-input-wrapper">
-                <Phone size={18} className="inquiry-input-icon" />
+                <Phone size={15} className="inquiry-input-icon" />
                 <input
                   type="tel"
                   required
@@ -170,11 +170,11 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
 
             <div className="inquiry-field-group">
               <label className="inquiry-label">
-                <Building2 size={15} className="inquiry-label-icon" />
+                <Building2 size={14} className="inquiry-label-icon" />
                 <span>Lab / Diagnostic Center Name</span>
               </label>
               <div className="inquiry-input-wrapper">
-                <Building2 size={18} className="inquiry-input-icon" />
+                <Building2 size={15} className="inquiry-input-icon" />
                 <input
                   type="text"
                   placeholder="e.g. Apex Diagnostic Center"
@@ -187,12 +187,12 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
 
             <div className="inquiry-field-group">
               <label className="inquiry-label">
-                <MessageSquare size={15} className="inquiry-label-icon" />
+                <MessageSquare size={14} className="inquiry-label-icon" />
                 <span>Daily Sample Volume / Software Requirements</span>
               </label>
               <textarea
-                rows={3}
-                placeholder="e.g. 50-100 samples/day, need WhatsApp delivery & barcode printer setup..."
+                rows={2}
+                placeholder="e.g. 50-100 samples/day, WhatsApp delivery..."
                 className="inquiry-textarea"
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -213,11 +213,11 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
 
             <button type="submit" className="inquiry-submit-btn">
               <span>Confirm Live Demo Booking</span>
-              <Send size={18} className="inquiry-submit-icon" />
+              <Send size={16} className="inquiry-submit-icon" />
             </button>
 
             <div className="inquiry-trust-bar">
-              <ShieldCheck size={16} className="inquiry-trust-icon" />
+              <ShieldCheck size={14} className="inquiry-trust-icon" />
               <span>100% Free Demo • Instant WhatsApp Support • No Card Needed</span>
             </div>
           </form>

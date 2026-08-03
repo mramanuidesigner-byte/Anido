@@ -1,5 +1,5 @@
 /* =========================================================
-   PREMIUM INQUIRY MODAL STYLES (Apple & Webflow Inspired)
+   COMPACT ULTRA-PREMIUM INQUIRY MODAL STYLES
    ========================================================= */
 
 @keyframes modalOverlayFadeIn {
@@ -16,7 +16,7 @@
 @keyframes modalCardPop {
   from {
     opacity: 0;
-    transform: translateY(22px) scale(0.95);
+    transform: translateY(18px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -43,23 +43,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  animation: modalOverlayFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  padding: 12px;
+  animation: modalOverlayFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .inquiry-card {
   position: relative;
   width: 100%;
-  max-width: 520px;
+  max-width: 440px;
   background: #ffffff;
-  border-radius: 28px;
-  padding: 32px;
+  border-radius: 20px;
+  padding: 20px 22px;
   border: 1px solid rgba(69, 85, 253, 0.14);
   box-shadow: 
-    0 28px 65px -12px rgba(11, 13, 33, 0.35),
+    0 24px 50px -10px rgba(11, 13, 33, 0.35),
     0 0 0 1px rgba(255, 255, 255, 0.8) inset;
-  animation: modalCardPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: modalCardPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   overflow: hidden;
+  max-height: 92vh;
+  overflow-y: auto;
 }
 
 /* Top Decorative Accent Line */
@@ -69,7 +71,7 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 5px;
+  height: 4px;
   background: linear-gradient(90deg, #4555fd 0%, #3b82f6 50%, #06b6d4 100%);
 }
 
@@ -77,38 +79,38 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 24px;
+  margin-bottom: 12px;
 }
 
 .inquiry-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   background: linear-gradient(135deg, rgba(69, 85, 253, 0.08) 0%, rgba(59, 130, 246, 0.12) 100%);
   border: 1px solid rgba(69, 85, 253, 0.2);
   color: #4555fd;
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  padding: 4px 12px;
+  padding: 2px 8px;
   border-radius: 9999px;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
 .inquiry-title {
-  font-size: 1.65rem;
+  font-size: 1.3rem;
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.02em;
-  margin: 0 0 6px 0;
-  line-height: 1.25;
+  margin: 0 0 2px 0;
+  line-height: 1.2;
 }
 
 .inquiry-subtitle {
   color: #64748b;
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: 0.8rem;
+  line-height: 1.35;
   margin: 0;
 }
 
@@ -116,8 +118,8 @@
   background: #f1f5f9;
   border: 1px solid #e2e8f0;
   color: #64748b;
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -137,20 +139,20 @@
 .inquiry-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 10px;
 }
 
 .inquiry-field-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
 }
 
 .inquiry-label {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.86rem;
+  gap: 5px;
+  font-size: 0.78rem;
   font-weight: 600;
   color: #334155;
 }
@@ -168,7 +170,7 @@
 
 .inquiry-input-icon {
   position: absolute;
-  left: 14px;
+  left: 10px;
   color: #94a3b8;
   pointer-events: none;
   transition: color 0.2s ease;
@@ -176,12 +178,12 @@
 
 .inquiry-input {
   width: 100%;
-  padding: 12px 14px 12px 42px;
-  border-radius: 14px;
+  padding: 8px 10px 8px 32px;
+  border-radius: 10px;
   border: 1.5px solid #e2e8f0;
   background: #f8fafc;
   font-family: inherit;
-  font-size: 0.94rem;
+  font-size: 0.85rem;
   color: #0f172a;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   box-sizing: border-box;
@@ -194,7 +196,7 @@
 .inquiry-input:focus {
   background: #ffffff;
   border-color: #4555fd;
-  box-shadow: 0 0 0 4px rgba(69, 85, 253, 0.14);
+  box-shadow: 0 0 0 3px rgba(69, 85, 253, 0.14);
   outline: none;
 }
 
@@ -204,16 +206,16 @@
 
 .inquiry-textarea {
   width: 100%;
-  padding: 12px 14px;
-  border-radius: 14px;
+  padding: 8px 10px;
+  border-radius: 10px;
   border: 1.5px solid #e2e8f0;
   background: #f8fafc;
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   color: #0f172a;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   resize: vertical;
-  min-height: 80px;
+  min-height: 48px;
   box-sizing: border-box;
 }
 
@@ -224,7 +226,7 @@
 .inquiry-textarea:focus {
   background: #ffffff;
   border-color: #4555fd;
-  box-shadow: 0 0 0 4px rgba(69, 85, 253, 0.14);
+  box-shadow: 0 0 0 3px rgba(69, 85, 253, 0.14);
   outline: none;
 }
 
@@ -232,17 +234,17 @@
 .inquiry-chips-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 4px;
+  gap: 5px;
+  margin-top: 2px;
 }
 
 .inquiry-chip {
   background: #f1f5f9;
   border: 1px solid #cbd5e1;
   color: #475569;
-  font-size: 0.78rem;
+  font-size: 0.71rem;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 2px 8px;
   border-radius: 9999px;
   cursor: pointer;
   transition: all 0.18s ease;
@@ -252,7 +254,6 @@
   background: #e0e7ff;
   border-color: #818cf8;
   color: #3730a3;
-  transform: translateY(-1px);
 }
 
 .inquiry-chip.active {
@@ -261,41 +262,40 @@
   color: #ffffff;
 }
 
-/* Premium Primary Submit Button */
+/* Primary Submit Button */
 .inquiry-submit-btn {
   width: 100%;
-  margin-top: 8px;
-  padding: 14px 24px;
-  border-radius: 16px;
+  margin-top: 4px;
+  padding: 10px 18px;
+  border-radius: 12px;
   background: linear-gradient(135deg, #4555fd 0%, #2563eb 100%);
   color: #ffffff;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 700;
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  box-shadow: 0 10px 25px -4px rgba(69, 85, 253, 0.4);
+  gap: 8px;
+  box-shadow: 0 8px 20px -4px rgba(69, 85, 253, 0.4);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
 }
 
 .inquiry-submit-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px -4px rgba(69, 85, 253, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -4px rgba(69, 85, 253, 0.5);
   background: linear-gradient(135deg, #3b4bf9 0%, #1d4ed8 100%);
 }
 
 .inquiry-submit-btn:hover .inquiry-submit-icon {
-  transform: translateX(4px) translateY(-2px);
+  transform: translateX(3px) translateY(-1px);
 }
 
 .inquiry-submit-btn:active {
   transform: translateY(0) scale(0.99);
-  box-shadow: 0 6px 15px -4px rgba(69, 85, 253, 0.4);
 }
 
 .inquiry-submit-icon {
@@ -307,9 +307,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-top: 14px;
-  font-size: 0.78rem;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.72rem;
   color: #64748b;
   font-weight: 500;
 }
@@ -321,62 +321,61 @@
 /* Success View */
 .inquiry-success-view {
   text-align: center;
-  padding: 20px 8px;
+  padding: 12px 4px;
 }
 
 .inquiry-success-badge {
-  width: 72px;
-  height: 72px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: linear-gradient(135deg, #10b981 0%, #059669 100%);
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 20px auto;
-  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.35);
-  animation: pulseGlow 2s infinite;
+  margin: 0 auto 14px auto;
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
 }
 
 .inquiry-success-title {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 800;
   color: #0f172a;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .inquiry-success-text {
   color: #475569;
-  font-size: 0.94rem;
-  line-height: 1.5;
-  margin-bottom: 24px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-bottom: 16px;
 }
 
 .inquiry-next-steps-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 16px;
+  border-radius: 12px;
+  padding: 12px;
   text-align: left;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .inquiry-next-steps-title {
-  font-size: 0.82rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #334155;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .inquiry-next-step-item {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  font-size: 0.86rem;
+  gap: 8px;
+  font-size: 0.8rem;
   color: #475569;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .inquiry-next-step-item:last-child {
@@ -387,9 +386,9 @@
   background: #e0e7ff;
   color: #4555fd;
   font-weight: 700;
-  font-size: 0.75rem;
-  width: 20px;
-  height: 20px;
+  font-size: 0.7rem;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -400,18 +399,18 @@
 
 .inquiry-actions-group {
   display: flex;
-  gap: 12px;
+  gap: 8px;
 }
 
 .inquiry-btn-secondary {
   flex: 1;
-  padding: 12px 18px;
-  border-radius: 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
   background: #f1f5f9;
   border: 1px solid #cbd5e1;
   color: #334155;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -423,24 +422,23 @@
 
 .inquiry-btn-whatsapp {
   flex: 1;
-  padding: 12px 18px;
-  border-radius: 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
   background: #25d366;
   color: white;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   text-decoration: none;
-  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
   transition: all 0.2s ease;
 }
 
 .inquiry-btn-whatsapp:hover {
   background: #20bd5a;
-  transform: translateY(-1px);
 }
