@@ -6,6 +6,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
+import nodemailer from 'nodemailer';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -136,6 +137,89 @@ const requireAdminAuth = (req, res, next) => {
 // API ENDPOINTS
 // =========================================================================
 
+// Email Notification Helper (Dispatches alert to support@anido.in)
+const sendDemoEmailNotification = async (inquiry) => {
+  const targetEmail = 'support@anido.in';
+  console.log(`\n======================================================`);
+  console.log(`[LIVE DEMO BOOKING ALERT] Target: ${targetEmail}`);
+  console.log(`Name: ${inquiry.name} | Phone: ${inquiry.phone} | Lab: ${inquiry.company}`);
+  console.log(`Requirements: ${inquiry.message}`);
+  console.log(`======================================================\n`);
+
+  const host = process.env.SMTP_HOST || 'smtp.gmail.com';
+  const port = parseInt(process.env.SMTP_PORT || '587', 10);
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+
+  if (!user || !pass) {
+    console.log('[EMAIL] Notice: SMTP_USER and SMTP_PASS environment variables are not set.');
+    console.log('[EMAIL] Inquiry saved to server database successfully. Set SMTP credentials in .env to dispatch live emails.');
+    return;
+  }
+
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+  });
+
+  const htmlContent = `
+    <div style="font-family: Arial, sans-serif; background-color: #f4f6fb; padding: 24px;">
+      <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+        <div style="background: linear-gradient(135deg, #4555fd 0%, #2563eb 100%); padding: 24px; text-align: center; color: white;">
+          <h2 style="margin: 0; font-size: 22px;">⚡ New Live Demo Booking</h2>
+          <p style="margin: 6px 0 0 0; opacity: 0.9; font-size: 14px;">ANIDO Pathology Lab Software</p>
+        </div>
+        <div style="padding: 24px; color: #1e293b;">
+          <p style="font-size: 15px; line-height: 1.5; color: #475569;">
+            A new live demo request has been submitted on the ANIDO website. Here are the applicant details:
+          </p>
+          <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+            <tr style="border-bottom: 1px solid #e2e8f0;">
+              <td style="padding: 10px; font-weight: bold; width: 35%; color: #64748b;">Applicant Name</td>
+              <td style="padding: 10px; font-weight: 600; color: #0f172a;">${inquiry.name}</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #e2e8f0;">
+              <td style="padding: 10px; font-weight: bold; color: #64748b;">Phone / WhatsApp</td>
+              <td style="padding: 10px; font-weight: 600; color: #4555fd;">${inquiry.phone}</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #e2e8f0;">
+              <td style="padding: 10px; font-weight: bold; color: #64748b;">Lab / Center Name</td>
+              <td style="padding: 10px; color: #0f172a;">${inquiry.company}</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #e2e8f0;">
+              <td style="padding: 10px; font-weight: bold; color: #64748b;">Daily Volume / Message</td>
+              <td style="padding: 10px; color: #0f172a;">${inquiry.message}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; font-weight: bold; color: #64748b;">Received At</td>
+              <td style="padding: 10px; color: #64748b;">${inquiry.createdAt}</td>
+            </tr>
+          </table>
+          <div style="margin-top: 24px; text-align: center;">
+            <a href="https://wa.me/${inquiry.phone.replace(/[^0-9]/g, '')}" style="display: inline-block; background: #25d366; color: white; padding: 12px 24px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 14px;">
+              💬 Reply on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  try {
+    await transporter.sendMail({
+      from: `"ANIDO Demo Alerts" <${user}>`,
+      to: targetEmail,
+      subject: `⚡ New Live Demo Request: ${inquiry.name} (${inquiry.company})`,
+      html: htmlContent,
+    });
+    console.log(`[EMAIL SUCCESS] Demo notification email sent successfully to ${targetEmail}`);
+  } catch (err) {
+    console.error(`[EMAIL ERROR] Could not dispatch email to ${targetEmail}:`, err.message);
+  }
+};
+
 // 1. Submit Demo Application / Lead (Public, Rate Limited)
 app.post('/api/inquiries', inquiryLimiter, (req, res) => {
   const { name, phone, company, message, source } = req.body;
@@ -170,6 +254,9 @@ app.post('/api/inquiries', inquiryLimiter, (req, res) => {
 
   inquiries.unshift(newInquiry);
   writeJson(INQUIRIES_FILE, inquiries);
+
+  // Send Email Notification in Background to support@anido.in
+  sendDemoEmailNotification(newInquiry);
 
   return res.status(201).json({ success: true, inquiry: newInquiry });
 });
