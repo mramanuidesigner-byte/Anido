@@ -12,28 +12,7 @@ interface InquiryModalProps {
 export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) => {
   const [formData, setFormData] = useState({ name: '', email: '', company: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
-  const [activeChip, setActiveChip] = useState<string | null>(null);
-
   if (!isOpen) return null;
-
-  const sampleVolumeOptions = [
-    '⚡ < 50 samples/day',
-    '🚀 50-150 samples/day',
-    '🏥 150+ samples/day',
-    '📲 Need WhatsApp setup'
-  ];
-
-  const handleChipClick = (opt: string) => {
-    setActiveChip(opt);
-    setFormData((prev) => {
-      const existing = prev.message ? prev.message.trim() : '';
-      if (existing.includes(opt)) return prev;
-      return {
-        ...prev,
-        message: existing ? `${existing} | ${opt}` : opt,
-      };
-    });
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,7 +32,6 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
   const handleReset = () => {
     setSubmitted(false);
     setFormData({ name: '', email: '', company: '', message: '' });
-    setActiveChip(null);
     onClose();
   };
 
@@ -197,18 +175,6 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               />
-              <div className="inquiry-chips-container">
-                {sampleVolumeOptions.map((opt) => (
-                  <button
-                    type="button"
-                    key={opt}
-                    className={`inquiry-chip ${activeChip === opt ? 'active' : ''}`}
-                    onClick={() => handleChipClick(opt)}
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
             </div>
 
             <button type="submit" className="inquiry-submit-btn">
