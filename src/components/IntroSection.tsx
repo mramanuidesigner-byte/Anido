@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Building2, Microscope, UserCheck, CheckCircle2, Zap, ArrowRight, TrendingUp, Sparkles, ShieldCheck, Smartphone, Award } from 'lucide-react';
+import { Building2, Microscope, UserCheck, CheckCircle2, Zap, ArrowRight, TrendingUp, ShieldCheck, Smartphone, Award } from 'lucide-react';
 
 interface IntroSectionProps {
   onOpenInquiry: () => void;
