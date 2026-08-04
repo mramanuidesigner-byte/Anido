@@ -32,7 +32,7 @@ export const GrowthSteps: React.FC = () => {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <section className="section" id="how-it-works" style={{ backgroundColor: '#ffffff', paddingTop: '64px', paddingBottom: '64px' }}>
+    <section className="section" id="how-it-works" style={{ backgroundColor: '#ffffff', paddingTop: '40px', paddingBottom: '48px' }}>
       <div className="container">
         <div className="how-works-wrapper">
           {/* Left Graphic Flash Card */}

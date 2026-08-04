@@ -1,86 +1,381 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Building2, Microscope, UserCheck, CheckCircle2, Zap, ArrowRight, TrendingUp, Sparkles, ShieldCheck, Smartphone, Award } from 'lucide-react';
 
 interface IntroSectionProps {
   onOpenInquiry: () => void;
 }
 
+const PERSONAS = [
+  {
+    id: 'lab-owners',
+    label: 'Lab Owners',
+    icon: Building2,
+    tag: 'ROI & Business Growth',
+    color: '#4555fd',
+    gradient: 'linear-gradient(135deg, #4555fd, #2563eb)',
+    badgeBg: 'rgba(69, 85, 253, 0.08)',
+    badgeBorder: 'rgba(69, 85, 253, 0.2)',
+    points: [
+      { title: '3x Daily Patient Throughput', desc: 'Fast registration, barcode vial stickers, and auto-billing eliminate counter queues.' },
+      { title: 'Zero Reagent & Paper Wastage', desc: 'Digital WhatsApp delivery & inventory tracking save up to ₹45,000/month.' },
+      { title: 'B2B & Doctor Referral Billing', desc: 'Manage collection centers, doctor commissions, and franchisee accounts effortlessly.' },
+    ],
+    metric: '+340%',
+    metricLabel: 'Daily Lab Capacity Scale',
+  },
+  {
+    id: 'pathologists',
+    label: 'Pathologists',
+    icon: Microscope,
+    tag: 'Speed & Accuracy',
+    color: '#8b5cf6',
+    gradient: 'linear-gradient(135deg, #8b5cf6, #6d28d9)',
+    badgeBg: 'rgba(139, 92, 246, 0.08)',
+    badgeBorder: 'rgba(139, 92, 246, 0.2)',
+    points: [
+      { title: 'Pre-Calculated Test Formulas', desc: 'Auto-calculates Lipid Ratios, eGFR, Absolute Counts & flags panic values instantly.' },
+      { title: 'One-Click Digital Signatures', desc: 'Approve batches of reports with encrypted digital signatures and NABL compliance.' },
+      { title: 'Customizable PDF Templates', desc: 'Apple-inspired clean PDF layouts with lab header, QR code, and NABL logos.' },
+    ],
+    metric: '99.8%',
+    metricLabel: 'Diagnostic Accuracy & QC',
+  },
+  {
+    id: 'patients',
+    label: 'Patients & Doctors',
+    icon: UserCheck,
+    tag: 'Instant Trust & Ease',
+    color: '#10b981',
+    gradient: 'linear-gradient(135deg, #10b981, #059669)',
+    badgeBg: 'rgba(16, 185, 129, 0.08)',
+    badgeBorder: 'rgba(16, 185, 129, 0.2)',
+    points: [
+      { title: 'Direct WhatsApp PDF Reports', desc: 'Patients receive high-res PDF test reports on WhatsApp as soon as approved.' },
+      { title: 'QR Code Verification', desc: 'Referring doctors scan the QR code to verify report authenticity online in seconds.' },
+      { title: 'Parameter Trend Graphs', desc: 'Reports include historical parameter comparison graphs for chronic patient care.' },
+    ],
+    metric: '< 30s',
+    metricLabel: 'WhatsApp Delivery Speed',
+  },
+];
+
 export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => {
+  const [activePersona, setActivePersona] = useState('lab-owners');
+
+  const currentPersona = PERSONAS.find((p) => p.id === activePersona) || PERSONAS[0];
+  const PersonaIcon = currentPersona.icon;
+
   return (
-    <section className="section no-padding-top" id="about">
+    <section className="section" id="about" style={{ backgroundColor: '#ffffff', paddingTop: '50px', paddingBottom: '40px', position: 'relative' }}>
       <div className="container">
-        <div className="choose-wrapper">
-          {/* Choose Sellmark Agency Left Card */}
-          <div className="choose-left-wrap">
-            <div className="growth-image-wrap">
-              <img
-                src="/images/choose-image.png"
-                alt="Digital Growth Showcase"
-                className="image"
-              />
-              <img
-                src="/images/growth.svg"
-                alt="Growth Metrics Badge"
-                className="growth-image"
-              />
-            </div>
+        
+        {/* Main 2-Column Responsive Grid Layout */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+            gap: '40px',
+            alignItems: 'stretch',
+          }}
+        >
+          {/* LEFT COLUMN: WHY CHOOSE ANIDO HERO CARD */}
+          <div
+            style={{
+              backgroundColor: '#f8fafc',
+              borderRadius: '32px',
+              padding: '44px 36px',
+              border: '1px solid rgba(226, 232, 240, 0.9)',
+              boxShadow: '0 12px 36px rgba(30, 41, 59, 0.04)',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              position: 'relative',
+              overflow: 'hidden',
+            }}
+          >
+            {/* Ambient Backlight Orb */}
+            <div
+              style={{
+                position: 'absolute',
+                top: '-40px',
+                right: '-40px',
+                width: '260px',
+                height: '260px',
+                background: 'radial-gradient(circle, rgba(69, 85, 253, 0.12) 0%, transparent 70%)',
+                pointerEvents: 'none',
+                borderRadius: '50%',
+              }}
+            />
 
-            <div className="chosse-wrap">
-              <h3 className="choose-title">
-                Why Choose ANIDO <span className="itlic black">for Your Pathology Lab</span>
-              </h3>
-              <p style={{ color: 'var(--primary-black-400)', fontSize: '1.08rem', lineHeight: '1.6', marginBottom: '28px' }}>
-                ANIDO is designed specifically for Diagnostic Lab Owners, Pathologists, and Patients to eliminate delays, prevent errors, and scale your daily lab revenue.
-              </p>
-
-              <div className="footer-btn-wrap v1">
-                <button
-                  className="primary"
-                  style={{ backgroundColor: '#4555fd' }}
-                  onClick={onOpenInquiry}
-                >
-                  <div className="primary-button-wrapper">
-                    <div className="primary-btn-wrap">
-                      <span className="primary-button-text">Book Free Live Demo</span>
-                      <span className="primary-button-text">Book Free Live Demo</span>
-                    </div>
-                    <div className="primary-icon-wrap">
-                      <img
-                        src="/images/arrow-up-right__1.svg"
-                        alt="Arrow"
-                        className="primary-button-icon"
-                      />
-                    </div>
-                  </div>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Target Customer Benefits Right Card */}
-          <div className="choose-right-wrap">
             <div>
-              <p className="we-are-text">Target Customer Benefits</p>
-              <h3>
-                Tailored Solutions for <span className="itlic">Diagnostic Lab</span> <span className="squad">Owners</span>
-              </h3>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '0.95rem', color: '#e0e2ec', lineHeight: '1.5' }}>
-                {/* Lab Owners Card */}
-                <div style={{ background: '#ffffff', padding: '24px', borderRadius: '20px', border: '1px solid rgba(69, 85, 253, 0.18)', boxShadow: '0 10px 30px rgba(32, 35, 66, 0.06)' }}>
-                  <strong style={{ color: '#202342', fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-                    <span style={{ fontSize: '1.4rem' }}>🏥</span> For Diagnostic Lab Owners
-                  </strong>
-                  <ul style={{ margin: 0, paddingLeft: '22px', color: '#4e516a', fontSize: '1rem', lineHeight: '1.7', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    <li><strong style={{ color: '#202342' }}>Business Growth:</strong> Fast patient registration aur quick turnaround time se daily patient count badhein.</li>
-                    <li><strong style={{ color: '#202342' }}>Cost Saving:</strong> Zero recurring paper cost aur reagent wastage control.</li>
-                  </ul>
+              {/* Top Live Dashboard Mockup Card */}
+              <div
+                style={{
+                  backgroundColor: '#ffffff',
+                  borderRadius: '24px',
+                  padding: '24px',
+                  border: '1px solid rgba(69, 85, 253, 0.16)',
+                  boxShadow: '0 16px 40px rgba(32, 35, 66, 0.08)',
+                  marginBottom: '32px',
+                  position: 'relative',
+                }}
+              >
+                {/* Header Pills */}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.78rem', fontWeight: 800, color: '#334155', textTransform: 'uppercase' }}>
+                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10b981', boxShadow: '0 0 8px #10b981' }} />
+                    ANIDO Live Lab OS
+                  </div>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4555fd', background: 'rgba(69, 85, 253, 0.08)', padding: '4px 10px', borderRadius: '50px' }}>
+                    v4.2 Connected
+                  </span>
                 </div>
 
+                {/* Big Metric Display */}
+                <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '16px' }}>
+                  <div>
+                    <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      Revenue & Efficiency Growth
+                    </div>
+                    <div style={{ fontSize: '2.8rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.04em', lineHeight: '1.1' }}>
+                      99<span style={{ color: '#4555fd', fontSize: '2rem' }}>%</span>
+                    </div>
+                  </div>
 
+                  <div
+                    style={{
+                      width: '48px',
+                      height: '48px',
+                      borderRadius: '16px',
+                      background: 'linear-gradient(135deg, #4555fd 0%, #2563eb 100%)',
+                      boxShadow: '0 8px 20px rgba(69, 85, 253, 0.35)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: '#ffffff',
+                    }}
+                  >
+                    <TrendingUp size={24} />
+                  </div>
+                </div>
+
+                {/* Feature Chips */}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#475569', background: '#f1f5f9', padding: '5px 12px', borderRadius: '50px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Smartphone size={13} color="#10b981" /> Auto WhatsApp
+                  </span>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#475569', background: '#f1f5f9', padding: '5px 12px', borderRadius: '50px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <ShieldCheck size={13} color="#4555fd" /> 256-Bit Encrypted
+                  </span>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#475569', background: '#f1f5f9', padding: '5px 12px', borderRadius: '50px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Zap size={13} color="#f59e0b" /> Offline Ready
+                  </span>
+                </div>
               </div>
+
+              {/* Title & Copy */}
+              <h2 style={{ fontSize: '2.4rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', lineHeight: '1.2', marginBottom: '16px' }}>
+                Why Choose ANIDO <span className="itlic" style={{ color: '#4555fd' }}>for Your Pathology Lab</span>
+              </h2>
+
+              <p style={{ color: '#475569', fontSize: '1.02rem', lineHeight: '1.65', marginBottom: '32px' }}>
+                ANIDO is engineered specifically for Indian Diagnostic Lab Owners, Pathologists, and Patients to eliminate delays, prevent reagent wastage, and scale daily lab revenue.
+              </p>
+            </div>
+
+            {/* CTA Button */}
+            <div>
+              <button
+                className="primary"
+                style={{
+                  backgroundColor: '#4555fd',
+                  width: '100%',
+                  justifyContent: 'center',
+                  padding: '16px 28px',
+                  borderRadius: '16px',
+                  boxShadow: '0 12px 28px rgba(69, 85, 253, 0.3)',
+                }}
+                onClick={onOpenInquiry}
+              >
+                <div className="primary-button-wrapper" style={{ width: '100%', justifyContent: 'center' }}>
+                  <div className="primary-btn-wrap">
+                    <span className="primary-button-text" style={{ fontSize: '1.05rem', fontWeight: 700 }}>Book Free Live Demo</span>
+                    <span className="primary-button-text" style={{ fontSize: '1.05rem', fontWeight: 700 }}>Book Free Live Demo</span>
+                  </div>
+                  <div className="primary-icon-wrap" style={{ backgroundColor: '#ffffff', borderRadius: '50%' }}>
+                    <ArrowRight size={18} color="#4555fd" />
+                  </div>
+                </div>
+              </button>
             </div>
           </div>
+
+          {/* RIGHT COLUMN: INTERACTIVE PERSONA BENEFITS SWITCHER */}
+          <div
+            style={{
+              backgroundColor: '#ffffff',
+              borderRadius: '32px',
+              padding: '44px 36px',
+              border: '1px solid rgba(226, 232, 240, 0.9)',
+              boxShadow: '0 12px 36px rgba(30, 41, 59, 0.04)',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+            }}
+          >
+            <div>
+              {/* Header Label */}
+              <div style={{ marginBottom: '20px' }}>
+                <span className="eyebrow-badge" style={{ marginBottom: '10px' }}>
+                  Target Customer Benefits
+                </span>
+                <h3 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', lineHeight: '1.2' }}>
+                  Tailored Solutions for <span className="itlic" style={{ color: currentPersona.color }}>{currentPersona.label}</span>
+                </h3>
+              </div>
+
+              {/* Interactive 3-Tab Persona Pill Switcher */}
+              <div
+                style={{
+                  display: 'flex',
+                  gap: '8px',
+                  backgroundColor: '#f1f5f9',
+                  padding: '6px',
+                  borderRadius: '18px',
+                  marginBottom: '28px',
+                  overflowX: 'auto',
+                }}
+              >
+                {PERSONAS.map((persona) => {
+                  const IconComp = persona.icon;
+                  const isActive = persona.id === activePersona;
+                  return (
+                    <button
+                      key={persona.id}
+                      onClick={() => setActivePersona(persona.id)}
+                      style={{
+                        flex: 1,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '8px',
+                        padding: '10px 14px',
+                        borderRadius: '12px',
+                        border: 'none',
+                        cursor: 'pointer',
+                        fontSize: '0.86rem',
+                        fontWeight: 700,
+                        transition: 'all 0.3s ease',
+                        backgroundColor: isActive ? '#ffffff' : 'transparent',
+                        color: isActive ? persona.color : '#64748b',
+                        boxShadow: isActive ? '0 4px 12px rgba(15, 23, 42, 0.08)' : 'none',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      <IconComp size={18} color={isActive ? persona.color : '#64748b'} />
+                      {persona.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Active Benefit Persona Content Box */}
+              <div
+                style={{
+                  backgroundColor: '#f8fafc',
+                  borderRadius: '24px',
+                  padding: '28px',
+                  border: `1px solid ${currentPersona.badgeBorder}`,
+                  transition: 'all 0.4s ease',
+                }}
+              >
+                {/* Top Badge & Metric Row */}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '22px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <div
+                      style={{
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: '12px',
+                        background: currentPersona.gradient,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#ffffff',
+                      }}
+                    >
+                      <PersonaIcon size={20} />
+                    </div>
+                    <span
+                      style={{
+                        fontSize: '0.74rem',
+                        fontWeight: 800,
+                        color: currentPersona.color,
+                        background: currentPersona.badgeBg,
+                        border: `1px solid ${currentPersona.badgeBorder}`,
+                        padding: '5px 12px',
+                        borderRadius: '50px',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.04em',
+                      }}
+                    >
+                      {currentPersona.tag}
+                    </span>
+                  </div>
+
+                  {/* Highlight Metric Badge */}
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: '1.4rem', fontWeight: 800, color: currentPersona.color, lineHeight: '1' }}>
+                      {currentPersona.metric}
+                    </div>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b' }}>
+                      {currentPersona.metricLabel}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bullet Feature List */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  {currentPersona.points.map((pt, i) => (
+                    <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                      <div
+                        style={{
+                          marginTop: '3px',
+                          width: '20px',
+                          height: '20px',
+                          borderRadius: '50%',
+                          backgroundColor: currentPersona.badgeBg,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexShrink: 0,
+                        }}
+                      >
+                        <CheckCircle2 size={15} color={currentPersona.color} />
+                      </div>
+                      <div>
+                        <h4 style={{ fontSize: '0.98rem', fontWeight: 700, color: '#0f172a', margin: '0 0 3px' }}>
+                          {pt.title}
+                        </h4>
+                        <p style={{ fontSize: '0.88rem', lineHeight: '1.5', color: '#475569', margin: 0 }}>
+                          {pt.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Trust Note */}
+            <div style={{ marginTop: '24px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', fontWeight: 600, color: '#64748b' }}>
+              <Award size={16} color={currentPersona.color} /> Tested across 500+ NABL & ISO Pathology Labs in India
+            </div>
+
+          </div>
+
         </div>
+
       </div>
     </section>
   );
