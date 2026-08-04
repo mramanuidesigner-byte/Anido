@@ -1,4 +1,5 @@
 import React from 'react';
+import { ShieldCheck, Zap } from 'lucide-react';
 import { triggerWindowsDownload } from '../utils/adminStorage';
 
 interface HeroProps {
@@ -23,31 +24,51 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInquiry }) => {
         className="home-icon"
       />
 
-      {/* Element 3: 3D DNA & HIPAA Security Glass Badge (Top Left) */}
+      {/* Element 3: 3D Security & HIPAA Glass Badge (Top Left) */}
       <div
         style={{
           position: 'absolute',
-          top: '20%',
-          left: '5%',
+          top: '18%',
+          left: '4%',
           zIndex: 10,
-          backgroundColor: 'rgba(15, 23, 42, 0.8)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          border: '1px solid rgba(129, 140, 248, 0.35)',
+          background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.75) 0%, rgba(15, 23, 42, 0.85) 100%)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          border: '1px solid rgba(129, 140, 248, 0.4)',
           borderRadius: '50px',
-          padding: '10px 18px',
+          padding: '10px 20px',
           display: 'flex',
           alignItems: 'center',
-          gap: '10px',
-          boxShadow: '0 16px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
+          gap: '12px',
+          boxShadow: '0 20px 45px rgba(0, 0, 0, 0.45), 0 0 20px rgba(99, 102, 241, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.3)',
           animation: 'floatAnim 7s ease-in-out infinite',
+          transition: 'all 0.3s ease',
         }}
         className="hero-float-badge desktop-only-float"
       >
-        <span style={{ fontSize: '1.2rem' }}>🧬</span>
+        <div
+          style={{
+            width: '38px',
+            height: '38px',
+            borderRadius: '50%',
+            background: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
+            boxShadow: '0 0 14px rgba(99, 102, 241, 0.6)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#ffffff',
+            flexShrink: 0,
+          }}
+        >
+          <ShieldCheck size={20} strokeWidth={2.2} />
+        </div>
         <div style={{ textAlign: 'left' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#a5b4fc', textTransform: 'uppercase', letterSpacing: '0.04em' }}>HIPAA Certified</div>
-          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#ffffff' }}>256-Bit Encrypted Data</div>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#a5b4fc', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            HIPAA CERTIFIED
+          </div>
+          <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#ffffff', letterSpacing: '-0.01em' }}>
+            256–Bit Encrypted Data
+          </div>
         </div>
       </div>
 
@@ -55,41 +76,47 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInquiry }) => {
       <div
         style={{
           position: 'absolute',
-          bottom: '24%',
-          left: '6%',
+          bottom: '22%',
+          left: '5%',
           zIndex: 10,
-          backgroundColor: 'rgba(15, 23, 42, 0.82)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          border: '1px solid rgba(16, 185, 129, 0.35)',
-          borderRadius: '20px',
-          padding: '12px 16px',
+          background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.88) 100%)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          border: '1px solid rgba(16, 185, 129, 0.45)',
+          borderRadius: '50px',
+          padding: '10px 20px',
           display: 'flex',
           alignItems: 'center',
           gap: '12px',
-          boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15)',
+          boxShadow: '0 20px 45px rgba(0, 0, 0, 0.45), 0 0 20px rgba(16, 185, 129, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.3)',
           animation: 'floatAnim 5.5s ease-in-out infinite reverse',
+          transition: 'all 0.3s ease',
         }}
         className="hero-float-badge desktop-only-float"
       >
         <div
           style={{
-            width: '36px',
-            height: '36px',
-            borderRadius: '12px',
-            background: 'rgba(16, 185, 129, 0.15)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
+            width: '38px',
+            height: '38px',
+            borderRadius: '50%',
+            background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+            boxShadow: '0 0 14px rgba(16, 185, 129, 0.6)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: '1.1rem',
+            color: '#ffffff',
+            flexShrink: 0,
           }}
         >
-          ⚡
+          <Zap size={20} strokeWidth={2.2} />
         </div>
         <div style={{ textAlign: 'left' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#34d399', textTransform: 'uppercase', letterSpacing: '0.04em' }}>70% Faster TAT</div>
-          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#ffffff' }}>Instant Report Dispatch</div>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#34d399', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            70% FASTER TAT
+          </div>
+          <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#ffffff', letterSpacing: '-0.01em' }}>
+            Instant Report Dispatch
+          </div>
         </div>
       </div>
 
@@ -97,41 +124,48 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInquiry }) => {
       <div
         style={{
           position: 'absolute',
-          top: '22%',
-          right: '6%',
+          top: '20%',
+          right: '5%',
           zIndex: 10,
-          backgroundColor: 'rgba(15, 23, 42, 0.8)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          border: '1px solid rgba(59, 130, 246, 0.35)',
+          background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.75) 0%, rgba(15, 23, 42, 0.85) 100%)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          border: '1px solid rgba(37, 211, 102, 0.45)',
           borderRadius: '50px',
-          padding: '10px 18px',
+          padding: '10px 20px',
           display: 'flex',
           alignItems: 'center',
-          gap: '10px',
-          boxShadow: '0 16px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
+          gap: '12px',
+          boxShadow: '0 20px 45px rgba(0, 0, 0, 0.45), 0 0 20px rgba(37, 211, 102, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.3)',
           animation: 'floatAnim 6.5s ease-in-out infinite',
+          transition: 'all 0.3s ease',
         }}
         className="hero-float-badge desktop-only-float"
       >
-        <div style={{
-          width: '34px',
-          height: '34px',
-          borderRadius: '50%',
-          backgroundColor: '#25D366',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexShrink: 0,
-          boxShadow: '0 4px 14px rgba(37, 211, 102, 0.55)',
-        }}>
+        <div
+          style={{
+            width: '38px',
+            height: '38px',
+            borderRadius: '50%',
+            background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+            boxShadow: '0 0 14px rgba(37, 211, 102, 0.65)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+          }}
+        >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path fillRule="evenodd" clipRule="evenodd" d="M18.403 5.586A9.941 9.941 0 0012.046 3C6.544 3 2.073 7.471 2.071 12.974c0 1.76.46 3.477 1.332 4.99L2 22l4.143-1.348a9.92 9.92 0 004.898 1.296h.005c5.501 0 9.973-4.471 9.975-9.975 0-2.666-1.038-5.172-2.618-6.987zM12.046 20.264h-.004a8.257 8.257 0 01-4.213-1.157l-.302-.18-2.46.801.815-2.399-.197-.314a8.232 8.232 0 01-1.264-4.341c.002-4.56 3.712-8.271 8.275-8.271 2.209 0 4.286.861 5.848 2.426a8.214 8.214 0 012.422 5.848c-.002 4.56-3.712 8.271-8.273 8.271zm4.535-6.196c-.248-.125-1.472-.726-1.7-.809-.228-.083-.394-.125-.56.125-.166.249-.643.809-.788.975-.145.166-.29.187-.539.062-.249-.125-1.052-.388-2.003-1.237-.74-.66-1.24-1.475-1.385-1.724-.145-.249-.015-.384.109-.508.112-.112.249-.29.373-.435.124-.145.166-.249.249-.415.083-.166.042-.311-.021-.435-.062-.125-.56-1.349-.767-1.847-.202-.486-.407-.42-.56-.428l-.477-.008c-.166 0-.435.062-.663.311-.228.249-.871.851-.871 2.075 0 1.224.892 2.407 1.017 2.573.125.166 1.756 2.681 4.254 3.76.594.257 1.058.41 1.42.526.597.19 1.14.163 1.57.099.479-.071 1.472-.602 1.679-1.183.208-.581.208-1.079.145-1.183-.062-.104-.228-.166-.477-.291z" fill="#FFFFFF" />
           </svg>
         </div>
         <div style={{ textAlign: 'left' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#60a5fa', textTransform: 'uppercase', letterSpacing: '0.04em' }}>WhatsApp API</div>
-          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#ffffff' }}>QR-Coded PDF Direct</div>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#4ade80', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            WHATSAPP API
+          </div>
+          <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#ffffff', letterSpacing: '-0.01em' }}>
+            QR-Coded PDF Direct
+          </div>
         </div>
       </div>
 

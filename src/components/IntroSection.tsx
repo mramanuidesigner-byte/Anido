@@ -71,20 +71,19 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
         
         {/* Main 2-Column Responsive Grid Layout */}
         <div
-          className="intro-grid-responsive"
+          className="intro-grid-responsive responsive-2col-grid"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '32px',
             alignItems: 'stretch',
+            gap: '28px',
           }}
         >
           {/* LEFT COLUMN: WHY CHOOSE ANIDO HERO CARD */}
           <div
+            className="intro-card left-card"
             style={{
               backgroundColor: '#f8fafc',
               borderRadius: '32px',
-              padding: '44px 36px',
+              padding: 'clamp(24px, 4vw, 40px) clamp(20px, 3.5vw, 36px)',
               border: '1px solid rgba(226, 232, 240, 0.9)',
               boxShadow: '0 12px 36px rgba(30, 41, 59, 0.04)',
               display: 'flex',
@@ -114,15 +113,15 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
                 style={{
                   backgroundColor: '#ffffff',
                   borderRadius: '24px',
-                  padding: '24px',
+                  padding: '20px 22px',
                   border: '1px solid rgba(69, 85, 253, 0.16)',
                   boxShadow: '0 16px 40px rgba(32, 35, 66, 0.08)',
-                  marginBottom: '32px',
+                  marginBottom: '28px',
                   position: 'relative',
                 }}
               >
                 {/* Header Pills */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.78rem', fontWeight: 800, color: '#334155', textTransform: 'uppercase' }}>
                     <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10b981', boxShadow: '0 0 8px #10b981' }} />
                     ANIDO Live Lab OS
@@ -133,53 +132,54 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
                 </div>
 
                 {/* Big Metric Display */}
-                <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '16px' }}>
+                <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '12px' }}>
                   <div>
-                    <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                       Revenue & Efficiency Growth
                     </div>
-                    <div style={{ fontSize: '2.8rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.04em', lineHeight: '1.1' }}>
-                      99<span style={{ color: '#4555fd', fontSize: '2rem' }}>%</span>
+                    <div style={{ fontSize: 'clamp(2.2rem, 5vw, 2.8rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.04em', lineHeight: '1.1' }}>
+                      99<span style={{ color: '#4555fd', fontSize: '1.8rem' }}>%</span>
                     </div>
                   </div>
 
                   <div
                     style={{
-                      width: '48px',
-                      height: '48px',
-                      borderRadius: '16px',
+                      width: '44px',
+                      height: '44px',
+                      borderRadius: '14px',
                       background: 'linear-gradient(135deg, #4555fd 0%, #2563eb 100%)',
                       boxShadow: '0 8px 20px rgba(69, 85, 253, 0.35)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       color: '#ffffff',
+                      flexShrink: 0,
                     }}
                   >
-                    <TrendingUp size={24} />
+                    <TrendingUp size={22} />
                   </div>
                 </div>
 
                 {/* Feature Chips */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#475569', background: '#f1f5f9', padding: '5px 12px', borderRadius: '50px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                  <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#475569', background: '#f1f5f9', padding: '5px 12px', borderRadius: '50px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Smartphone size={13} color="#10b981" /> Auto WhatsApp
                   </span>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#475569', background: '#f1f5f9', padding: '5px 12px', borderRadius: '50px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#475569', background: '#f1f5f9', padding: '5px 12px', borderRadius: '50px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <ShieldCheck size={13} color="#4555fd" /> 256-Bit Encrypted
                   </span>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#475569', background: '#f1f5f9', padding: '5px 12px', borderRadius: '50px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#475569', background: '#f1f5f9', padding: '5px 12px', borderRadius: '50px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Zap size={13} color="#f59e0b" /> Offline Ready
                   </span>
                 </div>
               </div>
 
               {/* Title & Copy */}
-              <h2 style={{ fontSize: '2.4rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', lineHeight: '1.2', marginBottom: '16px' }}>
+              <h2 style={{ fontSize: 'clamp(1.8rem, 3.8vw, 2.4rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', lineHeight: '1.2', marginBottom: '14px' }}>
                 Why Choose ANIDO <span className="itlic" style={{ color: '#4555fd' }}>for Your Pathology Lab</span>
               </h2>
 
-              <p style={{ color: '#475569', fontSize: '1.02rem', lineHeight: '1.65', marginBottom: '32px' }}>
+              <p style={{ color: '#475569', fontSize: '1rem', lineHeight: '1.65', marginBottom: '28px' }}>
                 ANIDO is engineered specifically for Indian Diagnostic Lab Owners, Pathologists, and Patients to eliminate delays, prevent reagent wastage, and scale daily lab revenue.
               </p>
             </div>
@@ -200,8 +200,8 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
               >
                 <div className="primary-button-wrapper" style={{ width: '100%', justifyContent: 'center' }}>
                   <div className="primary-btn-wrap">
-                    <span className="primary-button-text" style={{ fontSize: '1.05rem', fontWeight: 700 }}>Book Free Live Demo</span>
-                    <span className="primary-button-text" style={{ fontSize: '1.05rem', fontWeight: 700 }}>Book Free Live Demo</span>
+                    <span className="primary-button-text" style={{ fontSize: '1.02rem', fontWeight: 700 }}>Book Free Live Demo</span>
+                    <span className="primary-button-text" style={{ fontSize: '1.02rem', fontWeight: 700 }}>Book Free Live Demo</span>
                   </div>
                   <div className="primary-icon-wrap" style={{ backgroundColor: '#ffffff', borderRadius: '50%' }}>
                     <ArrowRight size={18} color="#4555fd" />
@@ -213,10 +213,11 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
 
           {/* RIGHT COLUMN: INTERACTIVE PERSONA BENEFITS SWITCHER */}
           <div
+            className="intro-card right-card"
             style={{
               backgroundColor: '#ffffff',
               borderRadius: '32px',
-              padding: '44px 36px',
+              padding: 'clamp(24px, 4vw, 40px) clamp(20px, 3.5vw, 36px)',
               border: '1px solid rgba(226, 232, 240, 0.9)',
               boxShadow: '0 12px 36px rgba(30, 41, 59, 0.04)',
               display: 'flex',
@@ -226,12 +227,12 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
           >
             <div>
               {/* Header Label */}
-              <div style={{ marginBottom: '20px' }}>
+              <div style={{ marginBottom: '18px' }}>
                 <span className="eyebrow-badge" style={{ marginBottom: '10px' }}>
                   Target Customer Benefits
                 </span>
-                <h3 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', lineHeight: '1.2' }}>
-                  Tailored Solutions for <span className="itlic" style={{ color: currentPersona.color }}>{currentPersona.label}</span>
+                <h3 style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.2rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', lineHeight: '1.2' }}>
+                  Tailored Solutions for <span className="itlic" style={{ color: currentPersona.color, transition: 'color 0.3s ease' }}>{currentPersona.label}</span>
                 </h3>
               </div>
 
@@ -239,12 +240,12 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
               <div
                 style={{
                   display: 'flex',
-                  gap: '8px',
+                  gap: '6px',
                   backgroundColor: '#f1f5f9',
                   padding: '6px',
                   borderRadius: '18px',
-                  marginBottom: '28px',
-                  overflowX: 'auto',
+                  marginBottom: '24px',
+                  flexWrap: 'wrap',
                 }}
               >
                 {PERSONAS.map((persona) => {
@@ -255,25 +256,25 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
                       key={persona.id}
                       onClick={() => setActivePersona(persona.id)}
                       style={{
-                        flex: 1,
+                        flex: '1 1 120px',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        gap: '8px',
-                        padding: '10px 14px',
+                        gap: '6px',
+                        padding: '10px 12px',
                         borderRadius: '12px',
                         border: 'none',
                         cursor: 'pointer',
-                        fontSize: '0.86rem',
+                        fontSize: '0.85rem',
                         fontWeight: 700,
-                        transition: 'all 0.3s ease',
+                        transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
                         backgroundColor: isActive ? '#ffffff' : 'transparent',
                         color: isActive ? persona.color : '#64748b',
-                        boxShadow: isActive ? '0 4px 12px rgba(15, 23, 42, 0.08)' : 'none',
+                        boxShadow: isActive ? '0 4px 14px rgba(15, 23, 42, 0.08)' : 'none',
                         whiteSpace: 'nowrap',
                       }}
                     >
-                      <IconComp size={18} color={isActive ? persona.color : '#64748b'} />
+                      <IconComp size={16} color={isActive ? persona.color : '#64748b'} />
                       {persona.label}
                     </button>
                   );
@@ -285,36 +286,37 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
                 style={{
                   backgroundColor: '#f8fafc',
                   borderRadius: '24px',
-                  padding: '28px',
+                  padding: '24px',
                   border: `1px solid ${currentPersona.badgeBorder}`,
-                  transition: 'all 0.4s ease',
+                  transition: 'all 0.35s ease',
                 }}
               >
                 {/* Top Badge & Metric Row */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '22px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <div
                       style={{
-                        width: '40px',
-                        height: '40px',
+                        width: '38px',
+                        height: '38px',
                         borderRadius: '12px',
                         background: currentPersona.gradient,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         color: '#ffffff',
+                        flexShrink: 0,
                       }}
                     >
-                      <PersonaIcon size={20} />
+                      <PersonaIcon size={19} />
                     </div>
                     <span
                       style={{
-                        fontSize: '0.74rem',
+                        fontSize: '0.72rem',
                         fontWeight: 800,
                         color: currentPersona.color,
                         background: currentPersona.badgeBg,
                         border: `1px solid ${currentPersona.badgeBorder}`,
-                        padding: '5px 12px',
+                        padding: '4px 10px',
                         borderRadius: '50px',
                         textTransform: 'uppercase',
                         letterSpacing: '0.04em',
@@ -326,7 +328,7 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
 
                   {/* Highlight Metric Badge */}
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '1.4rem', fontWeight: 800, color: currentPersona.color, lineHeight: '1' }}>
+                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: currentPersona.color, lineHeight: '1' }}>
                       {currentPersona.metric}
                     </div>
                     <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b' }}>
@@ -336,7 +338,7 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
                 </div>
 
                 {/* Bullet Feature List */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                   {currentPersona.points.map((pt, i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                       <div
@@ -355,10 +357,10 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
                         <CheckCircle2 size={15} color={currentPersona.color} />
                       </div>
                       <div>
-                        <h4 style={{ fontSize: '0.98rem', fontWeight: 700, color: '#0f172a', margin: '0 0 3px' }}>
+                        <h4 style={{ fontSize: '0.96rem', fontWeight: 700, color: '#0f172a', margin: '0 0 2px' }}>
                           {pt.title}
                         </h4>
-                        <p style={{ fontSize: '0.88rem', lineHeight: '1.5', color: '#475569', margin: 0 }}>
+                        <p style={{ fontSize: '0.86rem', lineHeight: '1.5', color: '#475569', margin: 0 }}>
                           {pt.desc}
                         </p>
                       </div>
@@ -369,7 +371,7 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
             </div>
 
             {/* Bottom Trust Note */}
-            <div style={{ marginTop: '24px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', fontWeight: 600, color: '#64748b' }}>
+            <div style={{ marginTop: '20px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', fontWeight: 600, color: '#64748b' }}>
               <Award size={16} color={currentPersona.color} /> Tested across 500+ NABL & ISO Pathology Labs in India
             </div>
 

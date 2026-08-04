@@ -131,10 +131,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenInquiry })
 
         {/* Pricing Cards Grid */}
         <div
+          className="responsive-3col-grid"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '24px',
             marginTop: '40px',
           }}
         >
@@ -254,8 +252,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenInquiry })
                   >
                     <div className="primary-button-wrapper" style={{ width: '100%', justifyContent: 'center' }}>
                       <div className="primary-btn-wrap">
-                        <span className="primary-button-text">Book Demo for {plan.name}</span>
-                        <span className="primary-button-text">Book Demo for {plan.name}</span>
+                        <span className="primary-button-text">Book Free Demo</span>
+                        <span className="primary-button-text">Book Free Demo</span>
                       </div>
                       <div className="primary-icon-wrap">
                         <img

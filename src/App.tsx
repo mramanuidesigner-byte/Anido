@@ -43,6 +43,7 @@ export function App() {
       '.testimonials-ticker-container',
       '.how-works-wrapper > div',
       '.key-facts-premium-grid > div',
+      '.responsive-3col-grid > div',
       '.site-footer'
     ];
 

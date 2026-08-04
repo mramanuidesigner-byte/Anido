@@ -24,7 +24,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="site-footer" id="contact">
       <div className="container">
-        <div className="footer-top-grid">
+        <div className="footer-top-grid responsive-4col-grid">
           {/* Brand Info & Newsletter */}
           <div className="footer-brand-col">
             <a href="#home" className="site-logo-link" style={{ marginBottom: '20px', display: 'inline-block', textDecoration: 'none' }}>

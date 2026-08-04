@@ -37,7 +37,7 @@ export const BlogSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="blog-items-wrapper home" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}>
+        <div className="blog-items-wrapper home responsive-3col-grid">
           {POSTS.map((post) => (
             <div className="project-wrap" key={post.id} style={{ border: '1px solid rgba(11, 13, 33, 0.08)' }}>
               <div style={{ overflow: 'hidden', height: '220px' }}>

@@ -85,7 +85,7 @@ export const ServicesSection: React.FC = () => {
         </div>
 
         {/* 3-Column Premium Grid Cards Layout */}
-        <div className="key-facts-premium-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
+        <div className="key-facts-premium-grid responsive-3col-grid">
           {KEY_FACTS.map((item, index) => {
             const IconComponent = item.icon;
             return (
