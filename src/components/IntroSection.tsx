@@ -71,10 +71,11 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
         
         {/* Main 2-Column Responsive Grid Layout */}
         <div
+          className="intro-grid-responsive"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-            gap: '40px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: '32px',
             alignItems: 'stretch',
           }}
         >

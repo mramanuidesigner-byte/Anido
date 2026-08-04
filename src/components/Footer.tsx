@@ -144,8 +144,8 @@ export const Footer: React.FC = () => {
             gap: '16px',
           }}
         >
-          <div>© {new Date().getFullYear()} ANIDO.in  All rights reserved.</div>
-          <div style={{ display: 'flex', gap: '24px' }}>
+          <div>© {new Date().getFullYear()} ANIDO.in. All rights reserved.</div>
+          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
             <a href="#home" className="footer-text-link">Privacy Policy</a>
             <a href="#home" className="footer-text-link">Terms of Service</a>
             <a href="#home" className="footer-text-link">Cookies Policy</a>
