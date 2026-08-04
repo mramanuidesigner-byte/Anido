@@ -110,6 +110,7 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
             <div>
               {/* Top Live Dashboard Mockup Card */}
               <div
+                className="floating-card-animated"
                 style={{
                   backgroundColor: '#ffffff',
                   borderRadius: '24px',
@@ -118,12 +119,13 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
                   boxShadow: '0 16px 40px rgba(32, 35, 66, 0.08)',
                   marginBottom: '28px',
                   position: 'relative',
+                  cursor: 'pointer',
                 }}
               >
                 {/* Header Pills */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.78rem', fontWeight: 800, color: '#334155', textTransform: 'uppercase' }}>
-                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10b981', boxShadow: '0 0 8px #10b981' }} />
+                    <span className="live-pulse-dot" style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10b981', boxShadow: '0 0 8px #10b981' }} />
                     ANIDO Live Lab OS
                   </div>
                   <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4555fd', background: 'rgba(69, 85, 253, 0.08)', padding: '4px 10px', borderRadius: '50px' }}>
@@ -143,6 +145,7 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
                   </div>
 
                   <div
+                    className="pulse-glow-icon"
                     style={{
                       width: '44px',
                       height: '44px',

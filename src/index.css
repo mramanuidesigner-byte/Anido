@@ -705,6 +705,82 @@ body {
 }
 
 /* =========================================================
+   FLOATING & LEVITATION ANIMATIONS (ENHANCED)
+========================================================= */
+@keyframes floatSmooth {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    box-shadow: 0 16px 40px rgba(32, 35, 66, 0.08);
+  }
+  50% {
+    transform: translateY(-12px) rotate(0.6deg);
+    box-shadow: 0 26px 55px rgba(69, 85, 253, 0.18);
+  }
+}
+
+@keyframes floatSmoothAlt {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    box-shadow: 0 16px 40px rgba(32, 35, 66, 0.08);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-0.6deg);
+    box-shadow: 0 24px 50px rgba(16, 185, 129, 0.16);
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 8px 20px rgba(69, 85, 253, 0.35);
+  }
+  100% {
+    transform: scale(1.08);
+    box-shadow: 0 14px 30px rgba(69, 85, 253, 0.65), 0 0 15px rgba(69, 85, 253, 0.4);
+  }
+}
+
+@keyframes livePulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8);
+    transform: scale(1);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    transform: scale(1.15);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    transform: scale(1);
+  }
+}
+
+.floating-card-animated {
+  animation: floatSmooth 5.5s ease-in-out infinite !important;
+  will-change: transform, box-shadow;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.floating-card-animated:hover {
+  animation-play-state: paused !important;
+  transform: translateY(-14px) scale(1.015) !important;
+  box-shadow: 0 32px 65px rgba(69, 85, 253, 0.25) !important;
+}
+
+.live-pulse-dot {
+  animation: livePulseDot 2s infinite !important;
+}
+
+.pulse-glow-icon {
+  animation: pulseGlow 2.5s ease-in-out infinite alternate !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.pulse-glow-icon:hover {
+  transform: scale(1.15) rotate(5deg) !important;
+}
+
+/* =========================================================
    MARQUEE LOGOS SECTION
 ========================================================= */
 .home-slider {
