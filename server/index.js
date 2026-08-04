@@ -128,7 +128,7 @@ const requireAdminAuth = (req, res, next) => {
     const decoded = jwt.verify(token, JWT_SECRET);
     req.adminUser = decoded;
     return next();
-  } catch (err) {
+  } catch {
     return res.status(401).json({ error: 'Unauthorized: Invalid or expired Admin token' });
   }
 };
@@ -432,7 +432,7 @@ Served directly from ANIDO Express Backend API Server!`;
 });
 
 // Global Error Handler
-app.use((err, req, res, next) => {
+app.use((err, req, res, _next) => {
   console.error('Unhandled Server Error:', err);
   res.status(500).json({ error: 'Internal Server Error' });
 });

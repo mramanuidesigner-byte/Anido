@@ -14,10 +14,10 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
   const [submitted, setSubmitted] = useState(false);
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.name && formData.email) {
-      addInquiry({
+      await addInquiry({
         name: formData.name,
         phone: formData.email,
         company: formData.company || 'Not Specified',

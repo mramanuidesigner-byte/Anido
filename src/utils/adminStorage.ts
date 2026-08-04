@@ -87,7 +87,7 @@ export const verifyAdminToken = async (): Promise<boolean> => {
       },
     });
     return res.ok;
-  } catch (err) {
+  } catch {
     return false;
   }
 };
