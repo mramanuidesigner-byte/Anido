@@ -75,23 +75,23 @@ export const ServicesSection: React.FC = () => {
     <section className="section service-section" id="services" style={{ backgroundColor: '#f8fafc', paddingTop: '40px', paddingBottom: '40px' }}>
       <div className="container">
         {/* Section Header */}
-        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <span className="eyebrow-badge" style={{ marginBottom: '10px' }}>
+        <div className="reveal-up" style={{ textAlign: 'center', marginBottom: '28px' }}>
+          <span className="eyebrow-badge reveal-up delay-1" style={{ marginBottom: '10px' }}>
             Proven ROI & Performance Metrics
           </span>
-          <h2 className="section-title" style={{ fontSize: '3rem', color: '#202342', letterSpacing: '-0.03em' }}>
+          <h2 className="section-title reveal-up delay-2" style={{ fontSize: '3rem', color: '#202342', letterSpacing: '-0.03em' }}>
             Key Facts & <span className="itlic" style={{ color: '#4555fd' }}>Metrics That Attract</span> Lab Owners
           </h2>
         </div>
 
         {/* 3-Column Premium Grid Cards Layout */}
-        <div className="key-facts-premium-grid responsive-3col-grid">
+        <div className="key-facts-premium-grid responsive-3col-grid reveal-stagger">
           {KEY_FACTS.map((item, index) => {
             const IconComponent = item.icon;
             return (
               <div
                 key={index}
-                className={`single-service-cart reveal-on-scroll delay-${(index % 5) + 1}`}
+                className={`single-service-cart reveal-up delay-${(index % 6) + 1}`}
                 style={{
                   backgroundColor: '#ffffff',
                   borderRadius: '20px',

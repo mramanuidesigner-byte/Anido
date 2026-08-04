@@ -36,7 +36,7 @@ export const GrowthSteps: React.FC = () => {
       <div className="container">
         <div className="how-works-wrapper">
           {/* Left Graphic Flash Card */}
-          <div className="works-bg-wrapper">
+          <div className="works-bg-wrapper reveal-left">
             {/* Animated Floating Test Analytics UI Card */}
             <div className="works-test-analytics-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '14px' }}>
@@ -117,24 +117,25 @@ export const GrowthSteps: React.FC = () => {
           </div>
 
           {/* Right Steps Accordion */}
-          <div>
+          <div className="reveal-right">
             <div style={{ marginBottom: '28px' }}>
-              <span className="eyebrow-badge" style={{ marginBottom: '12px' }}>
+              <span className="eyebrow-badge reveal-up delay-1" style={{ marginBottom: '12px' }}>
                 <Rocket size={14} color="#4555fd" /> Effortless Onboarding Workflow
               </span>
-              <h2 className="section-title" style={{ fontSize: '3.2rem', color: '#202342', letterSpacing: '-0.03em', lineHeight: '1.1' }}>
+              <h2 className="section-title reveal-up delay-2" style={{ fontSize: '3.2rem', color: '#202342', letterSpacing: '-0.03em', lineHeight: '1.1' }}>
                 Automate Your Lab in <span className="itlic" style={{ color: '#4555fd' }}>Quick 4 Simple</span> Steps
               </h2>
             </div>
 
             {/* Premium Step Cards Accordion */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <div className="reveal-stagger" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {STEPS.map((step, index) => {
                 const isActive = activeTab === index;
                 return (
                   <div
                     key={index}
                     onClick={() => setActiveTab(index)}
+                    className={`reveal-up delay-${index + 1}`}
                     style={{
                       backgroundColor: '#ffffff',
                       borderRadius: '20px',

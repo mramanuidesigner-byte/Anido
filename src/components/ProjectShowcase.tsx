@@ -96,14 +96,14 @@ export const ProjectShowcase: React.FC = () => {
       className="section"
     >
       {/* Centered Header */}
-      <div className="container" style={{ textAlign: 'center', marginBottom: '40px' }}>
-        <span className="eyebrow-badge" style={{ marginBottom: '14px' }}>
+      <div className="container reveal-up" style={{ textAlign: 'center', marginBottom: '40px' }}>
+        <span className="eyebrow-badge reveal-up delay-1" style={{ marginBottom: '14px' }}>
           <Sparkles size={14} color="#4555fd" /> Cutting-Edge Pathology Automation
         </span>
-        <h2 style={{ fontSize: '3.8rem', fontWeight: 700, color: '#202342', letterSpacing: '-0.04em', lineHeight: '1.1', marginBottom: '14px' }}>
+        <h2 className="section-title reveal-up delay-2" style={{ fontSize: '3.8rem', fontWeight: 700, color: '#202342', letterSpacing: '-0.04em', lineHeight: '1.1', marginBottom: '14px' }}>
           We have <span className="itlic" style={{ color: '#4555fd' }}>built</span>
         </h2>
-        <p style={{ color: '#4e516a', fontSize: '1.12rem', maxWidth: '640px', margin: '0 auto', lineHeight: '1.55' }}>
+        <p className="reveal-up delay-3" style={{ color: '#4e516a', fontSize: '1.12rem', maxWidth: '640px', margin: '0 auto', lineHeight: '1.55' }}>
           We go beyond traditional lab software. We deliver value with cutting-edge, data-driven pathology strategies.
         </p>
       </div>
@@ -121,11 +121,11 @@ export const ProjectShowcase: React.FC = () => {
           paddingBottom: '16px',
         }}
       >
-        <div style={{ display: 'flex', gap: '32px', width: 'max-content' }}>
-          {FEATURES.map((feature) => (
+        <div className="reveal-stagger" style={{ display: 'flex', gap: '32px', width: 'max-content' }}>
+          {FEATURES.map((feature, idx) => (
             <div
               key={feature.id}
-              className="project-showcase-card"
+              className={`project-showcase-card feature-showcase-item reveal-scale delay-${(idx % 6) + 1}`}
               style={{
                 width: 'min(440px, 84vw)',
                 flexShrink: 0,

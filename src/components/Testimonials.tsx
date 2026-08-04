@@ -81,16 +81,16 @@ export const Testimonials: React.FC = () => {
         overflow: 'hidden',
       }}
     >
-      <div className="container">
+      <div className="container reveal-up">
         {/* Section Header */}
         <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-          <span className="eyebrow-badge" style={{ marginBottom: '14px' }}>
+          <span className="eyebrow-badge reveal-up delay-1" style={{ marginBottom: '14px' }}>
             Verified Client Success
           </span>
-          <h2 className="section-title" style={{ fontSize: '3.4rem', color: '#202342', letterSpacing: '-0.03em' }}>
+          <h2 className="section-title reveal-up delay-2" style={{ fontSize: '3.4rem', color: '#202342', letterSpacing: '-0.03em' }}>
             Trusted Feedback from <span className="itlic" style={{ color: '#4555fd' }}>Pathologists & Lab Owners</span>
           </h2>
-          <p className="banner-short-text dark" style={{ textAlign: 'center', marginTop: '10px', fontSize: '1.12rem', maxWidth: '640px', margin: '10px auto 0' }}>
+          <p className="banner-short-text dark reveal-up delay-3" style={{ textAlign: 'center', marginTop: '10px', fontSize: '1.12rem', maxWidth: '640px', margin: '10px auto 0' }}>
             See how diagnostic labs across India scale daily patient capacity with ANIDO's pathology software.
           </p>
         </div>
@@ -98,7 +98,7 @@ export const Testimonials: React.FC = () => {
 
       {/* Infinite Horizontal Auto-Scroll Ticker Showcase */}
       <div
-        className="testimonials-ticker-container"
+        className="testimonials-ticker-container reveal-scale delay-2"
         style={{
           width: '100%',
           overflow: 'hidden',

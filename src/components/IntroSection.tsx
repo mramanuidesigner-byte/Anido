@@ -79,7 +79,7 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
         >
           {/* LEFT COLUMN: WHY CHOOSE ANIDO HERO CARD */}
           <div
-            className="intro-card left-card"
+            className="intro-card left-card reveal-left"
             style={{
               backgroundColor: '#f8fafc',
               borderRadius: '32px',
@@ -213,7 +213,7 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
 
           {/* RIGHT COLUMN: INTERACTIVE PERSONA BENEFITS SWITCHER */}
           <div
-            className="intro-card right-card"
+            className="intro-card right-card reveal-right"
             style={{
               backgroundColor: '#ffffff',
               borderRadius: '32px',

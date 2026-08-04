@@ -29,13 +29,14 @@ export function App() {
   useEffect(() => {
     if (isAdminView) return;
 
-    // Automatically add reveal-on-scroll to key titles, cards, and grid items
+    // Comprehensive list of UI selectors to automatically animate on scroll
     const selectorsToAnimate = [
       '.section-title',
       '.banner-title',
       '.banner-short-text',
       '.eyebrow-badge',
       '.single-service-cart',
+      '.intro-card',
       '.choose-left-wrap',
       '.choose-right-wrap',
       '.works-bg-wrapper',
@@ -44,15 +45,29 @@ export function App() {
       '.how-works-wrapper > div',
       '.key-facts-premium-grid > div',
       '.responsive-3col-grid > div',
-      '.site-footer'
+      '.responsive-2col-grid > div',
+      '.responsive-4col-grid > div',
+      '.faq-item',
+      '.cta-banner-card',
+      '.feature-showcase-item',
+      '.hero-float-badge',
+      '.site-footer .footer-brand-col',
+      '.site-footer .footer-links-col',
+      '.site-footer .footer-bottom-flex'
     ];
 
     selectorsToAnimate.forEach((selector) => {
       document.querySelectorAll(selector).forEach((el, index) => {
-        if (!el.classList.contains('reveal-on-scroll')) {
+        if (
+          !el.classList.contains('reveal-on-scroll') &&
+          !el.classList.contains('reveal-scale') &&
+          !el.classList.contains('reveal-left') &&
+          !el.classList.contains('reveal-right') &&
+          !el.classList.contains('reveal-up')
+        ) {
           el.classList.add('reveal-on-scroll');
-          // Add staggered delays for grid items
-          const delayClass = `delay-${(index % 5) + 1}`;
+          // Add staggered delays for sequential reveal
+          const delayClass = `delay-${(index % 8) + 1}`;
           el.classList.add(delayClass);
         }
       });
@@ -68,13 +83,24 @@ export function App() {
     };
 
     const observerOptions: IntersectionObserverInit = {
-      threshold: 0.08,
-      rootMargin: '0px 0px -20px 0px',
+      threshold: 0.06,
+      rootMargin: '0px 0px -30px 0px',
     };
 
     const observer = new IntersectionObserver(observerCallback, observerOptions);
-    const revealElements = document.querySelectorAll('.reveal-on-scroll, .reveal-scale');
-    revealElements.forEach((el) => observer.observe(el));
+    const revealElements = document.querySelectorAll(
+      '.reveal-on-scroll, .reveal-scale, .reveal-left, .reveal-right, .reveal-up, .reveal-stagger'
+    );
+    
+    // Automatically trigger reveal for elements already visible near the top of the viewport
+    revealElements.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        el.classList.add('revealed');
+      } else {
+        observer.observe(el);
+      }
+    });
 
     return () => observer.disconnect();
   }, [isAdminView]);

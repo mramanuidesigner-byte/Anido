@@ -11,7 +11,7 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({ onOpenInquiry }) => {
     <section className="section" style={{ padding: '0 0 100px' }}>
       <div className="container">
         <div
-          className="cta-banner-card"
+          className="cta-banner-card reveal-scale"
           style={{
             background: 'linear-gradient(135deg, #0b0d21 0%, #191c42 45%, #3b4afd 100%)',
             borderRadius: '44px',
@@ -54,24 +54,24 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({ onOpenInquiry }) => {
 
           <div style={{ maxWidth: '780px', margin: '0 auto', position: 'relative', zIndex: 2 }}>
             {/* Top Eyebrow Badge */}
-            <div style={{ marginBottom: '20px' }}>
+            <div className="reveal-up delay-1" style={{ marginBottom: '20px' }}>
               <span className="eyebrow-badge eyebrow-badge-dark" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 20px', borderRadius: '50px', background: 'rgba(255, 255, 255, 0.12)', border: '1px solid rgba(255, 255, 255, 0.25)', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>
                 <Sparkles size={14} color="#ffd700" /> India's Most Elegant Pathology Suite
               </span>
             </div>
 
             {/* Headline */}
-            <h2 className="banner-title" style={{ fontSize: '3.8rem', fontWeight: 700, lineHeight: '1.1', marginBottom: '20px', letterSpacing: '-0.03em' }}>
+            <h2 className="banner-title reveal-up delay-2" style={{ fontSize: '3.8rem', fontWeight: 700, lineHeight: '1.1', marginBottom: '20px', letterSpacing: '-0.03em' }}>
               Ready to <span className="itlic">Transform</span> Your Pathology Lab?
             </h2>
 
             {/* Subtext */}
-            <p style={{ color: '#dde9ff', fontSize: '1.2rem', marginBottom: '44px', fontWeight: 400, lineHeight: '1.6', maxWidth: '680px', margin: '0 auto 44px' }}>
+            <p className="reveal-up delay-3" style={{ color: '#dde9ff', fontSize: '1.2rem', marginBottom: '44px', fontWeight: 400, lineHeight: '1.6', maxWidth: '680px', margin: '0 auto 44px' }}>
               Join 100+ diagnostic centers boosting daily reporting speed by 70% and providing instant WhatsApp reports today.
             </p>
 
             {/* CTA Buttons Row */}
-            <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', marginBottom: '48px' }}>
+            <div className="reveal-up delay-4" style={{ display: 'flex', gap: '16px', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', marginBottom: '48px' }}>
               {/* Primary Demo Button */}
               <button
                 className="primary"

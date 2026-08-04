@@ -45,25 +45,26 @@ export const FaqSection: React.FC = () => {
     <section className="section" id="faq" style={{ background: '#f7f8fd', paddingTop: '64px', paddingBottom: '64px' }}>
       <div className="container" style={{ maxWidth: '920px' }}>
         {/* Section Header */}
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <span className="eyebrow-badge" style={{ marginBottom: '14px' }}>
+        <div className="reveal-up" style={{ textAlign: 'center', marginBottom: '40px' }}>
+          <span className="eyebrow-badge reveal-up delay-1" style={{ marginBottom: '14px' }}>
             <HelpCircle size={14} color="#4555fd" /> Everything You Need To Know
           </span>
-          <h2 className="section-title" style={{ fontSize: '3.4rem', color: '#202342', letterSpacing: '-0.03em' }}>
+          <h2 className="section-title reveal-up delay-2" style={{ fontSize: '3.4rem', color: '#202342', letterSpacing: '-0.03em' }}>
             Frequently Asked <span className="itlic" style={{ color: '#4555fd' }}>Questions</span>
           </h2>
-          <p className="banner-short-text dark" style={{ textAlign: 'center', marginTop: '10px', fontSize: '1.12rem', maxWidth: '640px', margin: '10px auto 0' }}>
+          <p className="banner-short-text dark reveal-up delay-3" style={{ textAlign: 'center', marginTop: '10px', fontSize: '1.12rem', maxWidth: '640px', margin: '10px auto 0' }}>
             Have questions about ANIDO Pathology Management Software? Here are answers to common inquiries.
           </p>
         </div>
 
         {/* Premium Accordion List */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+        <div className="reveal-stagger" style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
           {FAQS.map((faq, index) => {
             const isOpen = openIdx === index;
             return (
               <div
                 key={index}
+                className={`faq-item reveal-up delay-${(index % 6) + 1}`}
                 style={{
                   backgroundColor: '#ffffff',
                   borderRadius: '24px',

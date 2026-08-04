@@ -44,7 +44,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInquiry }) => {
           animation: 'floatAnim 7s ease-in-out infinite',
           transition: 'all 0.3s ease',
         }}
-        className="hero-float-badge desktop-only-float"
+        className="hero-float-badge desktop-only-float reveal-left delay-1"
       >
         <div
           style={{
@@ -92,7 +92,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInquiry }) => {
           animation: 'floatAnim 5.5s ease-in-out infinite reverse',
           transition: 'all 0.3s ease',
         }}
-        className="hero-float-badge desktop-only-float"
+        className="hero-float-badge desktop-only-float reveal-left delay-3"
       >
         <div
           style={{
@@ -140,7 +140,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInquiry }) => {
           animation: 'floatAnim 6.5s ease-in-out infinite',
           transition: 'all 0.3s ease',
         }}
-        className="hero-float-badge desktop-only-float"
+        className="hero-float-badge desktop-only-float reveal-right delay-2"
       >
         <div
           style={{
@@ -170,22 +170,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInquiry }) => {
       </div>
 
       <div className="container" style={{ position: 'relative', zIndex: 10 }}>
-        <div className="banner-wrap v1">
+        <div className="banner-wrap v1 reveal-scale">
           <div style={{ marginBottom: '20px' }}>
-            <span className="eyebrow-badge eyebrow-badge-dark">
+            <span className="eyebrow-badge eyebrow-badge-dark reveal-up delay-1">
               ✨ 99.9% Offline-Ready Pathology Automation
             </span>
           </div>
 
-          <h1 className="banner-title">
+          <h1 className="banner-title reveal-up delay-2">
             India’s Most <span className="itlic">Elegant & Fast</span> Pathology Lab Software
           </h1>
 
-          <p className="banner-short-text home">
+          <p className="banner-short-text home reveal-up delay-3">
             Boost your lab’s daily speed by 70%, deliver instant WhatsApp reports, and manage billing & inventory effortlessly with Apple-inspired UI.
           </p>
 
-          <div className="footer-btn-wrap hero-btn-wrap" style={{ gap: '16px', flexWrap: 'wrap' }}>
+          <div className="footer-btn-wrap hero-btn-wrap reveal-up delay-4" style={{ gap: '16px', flexWrap: 'wrap' }}>
             {/* Windows Download Button (Left Side) */}
             <button
               className="download-windows-btn"
