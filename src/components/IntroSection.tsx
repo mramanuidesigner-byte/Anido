@@ -139,8 +139,8 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onOpenInquiry }) => 
                     <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                       Revenue & Efficiency Growth
                     </div>
-                    <div style={{ fontSize: 'clamp(2.2rem, 5vw, 2.8rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.04em', lineHeight: '1.1' }}>
-                      99<span style={{ color: '#4555fd', fontSize: '1.8rem' }}>%</span>
+                    <div style={{ fontSize: 'clamp(2.2rem, 5vw, 2.8rem)', fontWeight: 800, color: '#4555fd', letterSpacing: '-0.04em', lineHeight: '1.1' }}>
+                      99%
                     </div>
                   </div>
 
